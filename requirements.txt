@@ -1,0 +1,32 @@
+
+# Application
+streamlit
+
+# Data processing
+pandas
+numpy
+openpyxl
+
+# Machine learning
+scikit-learn
+scipy
+
+# Deep learning and semantic NLP
+torch
+transformers
+sentence-transformers
+
+# Feedback analysis
+vaderSentiment
+rapidfuzz
+
+# AI output validation and configuration
+pydantic
+python-dotenv
+httpx
+
+# Visualization
+plotly
+
+# Testing
+pytest

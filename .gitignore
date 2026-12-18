@@ -1,0 +1,31 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Editor and system files
+.DS_Store
+.vscode/
+
+# Test cache
+.pytest_cache/
+.coverage
+data/feedbackmind.db
+data/*.db
+backups/
+
+*.pyc

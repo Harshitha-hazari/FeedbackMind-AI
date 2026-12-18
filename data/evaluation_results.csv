@@ -1,0 +1,25 @@
+feedback,true_sentiment,predicted_sentiment
+The product quality is excellent and delivery was quick.,POSITIVE,POSITIVE
+I am very happy with the service.,POSITIVE,POSITIVE
+The product works perfectly.,POSITIVE,POSITIVE
+Customer support was helpful.,POSITIVE,POSITIVE
+The price is reasonable and quality is great.,POSITIVE,POSITIVE
+Excellent packaging and fast delivery.,POSITIVE,POSITIVE
+The product arrived broken and damaged.,NEGATIVE,NEGATIVE
+My refund has not arrived.,NEGATIVE,NEGATIVE
+The payment was deducted twice.,NEGATIVE,NEGATIVE
+Customer support never responded.,NEGATIVE,NEGATIVE
+The website keeps crashing.,NEGATIVE,NEGATIVE
+The delivery was extremely late.,NEGATIVE,NEGATIVE
+The product is okay.,NEUTRAL,POSITIVE
+The service was average.,NEUTRAL,NEUTRAL
+I received the package yesterday.,NEUTRAL,NEUTRAL
+The order contains two items.,NEUTRAL,NEUTRAL
+I contacted customer support yesterday.,NEUTRAL,POSITIVE
+The product is available in three colours.,NEUTRAL,NEUTRAL
+"The product quality is excellent, but delivery was late.",MIXED,MIXED
+"Customer support was helpful, but they ignored my second complaint.",MIXED,POSITIVE
+"The price is reasonable, but the packaging was damaged.",MIXED,NEGATIVE
+"Payment was successful, but the refund is still pending.",MIXED,POSITIVE
+"The delivery was quick, but the product was defective.",MIXED,NEGATIVE
+"The website is easy to use, but payment failed.",MIXED,MIXED
