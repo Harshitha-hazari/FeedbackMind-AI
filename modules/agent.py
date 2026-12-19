@@ -1,5 +1,6 @@
 
 import re
+from modules.visual_memory import search_visual_memory
 
 from modules.tools import (
     get_memory_summary,
@@ -247,4 +248,27 @@ def get_agent_capabilities():
             "Historical trend analysis",
             "Multiple tool selection"
         ]
+    }
+
+def retrieve_visual_context(customer_query):
+
+    historical_cases = search_visual_memory(
+        customer_query,
+        limit=5
+    )
+
+    if not historical_cases:
+        return {
+            "found": False,
+            "message": "No related historical visual cases found.",
+            "cases": []
+        }
+
+    return {
+        "found": True,
+        "message": (
+            f"Found {len(historical_cases)} "
+            "potentially related historical visual cases."
+        ),
+        "cases": historical_cases
     }

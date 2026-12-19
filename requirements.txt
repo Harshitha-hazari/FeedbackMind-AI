@@ -30,3 +30,4 @@ plotly
 
 # Testing
 pytest
+gradio_client
