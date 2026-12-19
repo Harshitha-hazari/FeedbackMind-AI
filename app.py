@@ -40,6 +40,80 @@ from modules.decision_intelligence import (
 )
 
 BASE_DIR = Path(__file__).resolve().parent
+
+def display_batch_results(result):
+    """Display batch analysis results in readable, human-friendly text."""
+    summary = result.get("summary", {})
+    category_comparison = result.get("category_comparison", [])
+
+    st.subheader("Analysis Summary")
+
+    st.markdown(
+        f"- **Total feedback analyzed:** {summary.get('total_feedback', 0)}"
+    )
+    st.markdown(
+        f"- **Valid feedback entries:** {summary.get('valid_feedback', 0)}"
+    )
+
+    sentiment = summary.get("sentiment_distribution", {})
+    if sentiment:
+        sentiment_text = ", ".join(
+            f"{name.title()}: {count}"
+            for name, count in sentiment.items()
+        )
+        st.markdown(f"- **Sentiment distribution:** {sentiment_text}")
+
+    categories = summary.get("category_distribution", {})
+    if categories:
+        category_text = ", ".join(
+            f"{name}: {count}"
+            for name, count in categories.items()
+        )
+        st.markdown(f"- **Category mentions:** {category_text}")
+
+    priorities = summary.get("priority_distribution", {})
+    if priorities:
+        priority_text = ", ".join(
+            f"{name.title()}: {count}"
+            for name, count in priorities.items()
+        )
+        st.markdown(f"- **Priority distribution:** {priority_text}")
+
+    st.subheader("Category Comparison")
+
+    if isinstance(category_comparison, dict):
+        comparison_items = list(category_comparison.values())
+    elif isinstance(category_comparison, list):
+        comparison_items = category_comparison
+    else:
+        comparison_items = []
+
+    if not comparison_items:
+        st.info("No category comparison data is available.")
+        return
+
+    for item in comparison_items:
+        if not isinstance(item, dict):
+            st.markdown(f"- {item}")
+            continue
+
+        category = item.get("category", "Unspecified category")
+        historical = item.get("historical_count", 0)
+        new_batch = item.get("new_batch_count", 0)
+        change = item.get("change", new_batch - historical)
+
+        if change > 0:
+            change_text = f"increased by {change}"
+        elif change < 0:
+            change_text = f"decreased by {abs(change)}"
+        else:
+            change_text = "showed no change"
+
+        st.markdown(
+            f"- **{category}:** {new_batch} mentions in the new batch "
+            f"compared with {historical} historically; {change_text}."
+        )
+
 st.set_page_config(
     page_title="FeedbackMind AI",
     page_icon="🧠",
@@ -312,11 +386,7 @@ with tab2:
 
                 st.success("Feedback analysis completed.")
 
-                st.subheader("Analysis Summary")
-                st.json(result["summary"])
-
-                st.subheader("Category Comparison")
-                st.json(result["category_comparison"])
+                display_batch_results(result)
 
     else:
         st.write("Upload a CSV file containing customer feedback.")
@@ -381,11 +451,7 @@ with tab2:
                                 "CSV feedback analysis completed."
                             )
 
-                            st.subheader("Analysis Summary")
-                            st.json(result["summary"])
-
-                            st.subheader("Category Comparison")
-                            st.json(result["category_comparison"])
+                            display_batch_results(result)
 
                             analysed_records = get_all_feedback()
                             saved_ids = set(result["saved_ids"])
